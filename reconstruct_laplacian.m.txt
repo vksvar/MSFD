@@ -1,0 +1,10 @@
+function I = reconstruct_laplacian(L)
+
+    levels = length(L);
+    I = L{levels};
+
+    for l = levels-1:-1:1
+        I = imresize(I, size(L{l}(:,:,1))) + L{l};
+    end
+end
+

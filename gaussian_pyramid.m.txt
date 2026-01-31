@@ -1,0 +1,9 @@
+function G = gaussian_pyramid(I, levels)
+
+    G = cell(levels,1);
+    G{1} = I;
+
+    for l = 2:levels
+        G{l} = imresize(imgaussfilt(G{l-1},2), 0.5);
+    end
+end

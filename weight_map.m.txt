@@ -1,0 +1,15 @@
+function W = weight_map(I)
+
+    % Contrast
+    gray = rgb2gray(I);
+    C = abs(imfilter(gray, fspecial('laplacian'), 'replicate'));
+
+    % Saturation
+    S = std(I,0,3);
+
+    % Well-exposedness
+    sigma = 0.2;
+    E = exp(-((gray - 0.5).^2) / (2*sigma^2));
+
+    W = C + S + E + eps;
+end

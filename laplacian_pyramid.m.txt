@@ -1,0 +1,12 @@
+function L = laplacian_pyramid(I, levels)
+
+    G = gaussian_pyramid(I, levels);
+    L = cell(levels,1);
+
+    for l = 1:levels-1
+        up = imresize(G{l+1}, size(G{l}(:,:,1)));
+        L{l} = G{l} - up;
+    end
+
+    L{levels} = G{levels};
+end

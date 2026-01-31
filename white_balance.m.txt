@@ -1,0 +1,12 @@
+function Iwb = white_balance(I)
+
+    meanRGB = mean(reshape(I,[],3),1);
+    scale = mean(meanRGB) ./ meanRGB;
+
+    Iwb = I;
+    for c = 1:3
+        Iwb(:,:,c) = I(:,:,c) * scale(c);
+    end
+
+    Iwb = max(min(Iwb,1),0);
+end
